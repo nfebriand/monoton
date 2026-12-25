@@ -48,6 +48,13 @@
             </select>
         </div>
         <div class="col-6 col-md-3">
+            <label class="form-label">Jenis Pemancar <span class="text-danger">*</span></label>
+            <select name="tipe_komponen" class="form-select" required>
+                <option value="solid_state" {{ old('tipe_komponen',$pemancar->tipe_komponen)=='solid_state'?'selected':'' }}>Solid State</option>
+                <option value="tabung" {{ old('tipe_komponen',$pemancar->tipe_komponen)=='tabung'?'selected':'' }}>Tabung</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
             <label class="form-label">Frekuensi</label>
             <input type="text" name="frekuensi" class="form-control" value="{{ old('frekuensi',$pemancar->frekuensi) }}">
         </div>

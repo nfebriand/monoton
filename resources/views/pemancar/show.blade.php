@@ -41,6 +41,9 @@
                         {{ $pemancar->modulasi }}
                         @if($pemancar->frekuensi) {{ $pemancar->frekuensi }} @endif
                     </span>
+                    @if($pemancar->tipe_komponen)
+                    <span class="badge bg-dark">{{ $pemancar->tipe_komponen_label }}</span>
+                    @endif
                     @if($pemancar->lokasi)
                     <span class="badge bg-secondary"><i class="bi bi-geo-alt me-1"></i>{{ $pemancar->lokasi }}</span>
                     @endif

@@ -21,6 +21,7 @@ class AuthServiceProvider extends ServiceProvider
 
         // Menu / modul
         Gate::define('menu.transmisi',  fn($u) => Akses::menuTransmisi($u));
+        Gate::define('absensi.pengisian', fn($u) => Akses::absensiPengisian($u));
         Gate::define('menu.studio',     fn($u) => Akses::studioMasuk($u));
         Gate::define('menu.sarana',     fn($u) => Akses::menuSarana($u));
         Gate::define('menu.genset',     fn($u) => Akses::gensetMasuk($u));

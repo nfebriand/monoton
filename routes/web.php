@@ -18,6 +18,7 @@ use App\Http\Controllers\StudioLogController;
 use App\Http\Controllers\StudioPerangkatController;
 use App\Http\Controllers\StudioMaintenanceController;
 use App\Http\Controllers\PerawatanRutinController;
+use App\Http\Controllers\AbsensiPengisianController;
 
 Route::get('/login',  [LoginController::class,'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class,'login'])
@@ -230,6 +231,7 @@ Route::middleware(['auth','force.password'])->group(function(){
 
     // ── Admin Divisi + Super Admin ──
     Route::middleware(['App\Http\Middleware\AdminOrDivisiAdmin'])->group(function(){
+        Route::get('/absensi-pengisian', [AbsensiPengisianController::class,'index'])->name('absensi.index');
         Route::get('/jadwal',           [JadwalController::class,'index'])->name('jadwal.index');
         Route::get('/jadwal/export',    [JadwalController::class,'exportExcel'])->name('jadwal.export');
         Route::post('/jadwal',          [JadwalController::class,'store'])->name('jadwal.store');

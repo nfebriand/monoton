@@ -307,6 +307,9 @@
         <a href="{{ route('operasional.create') }}" class="nav-link {{ request()->routeIs('operasional.create')?'active':'' }}" onclick="closeSidebar()"><i class="bi bi-pencil-square"></i> Catat Log</a>
         <a href="{{ route('operasional.index') }}" class="nav-link {{ request()->routeIs('operasional.index')?'active':'' }}" onclick="closeSidebar()"><i class="bi bi-journal-text"></i> Riwayat Log</a>
         @endcan
+        @can('absensi.pengisian')
+        <a href="{{ route('absensi.index') }}" class="nav-link {{ request()->routeIs('absensi.*')?'active':'' }}" onclick="closeSidebar()"><i class="bi bi-clipboard-check"></i> Absensi Pengisian</a>
+        @endcan
         @can('perawatan.menu')
         <a href="{{ route('perawatan.index') }}" class="nav-link {{ request()->routeIs('perawatan.*')?'active':'' }}" onclick="closeSidebar()"><i class="bi bi-wrench-adjustable"></i> Perawatan Rutin</a>
         @endcan

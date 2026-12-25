@@ -21,6 +21,12 @@ class Akses
         return $u->isAdmin() || $u->isDivisi('transmisi');
     }
 
+    /** Absensi Pengisian Data operator pemancar: super admin & admin divisi Transmisi */
+    public static function absensiPengisian($u): bool
+    {
+        return $u->isAdmin() || ($u->isAdminDivisi() && $u->isDivisi('transmisi'));
+    }
+
     /** Studio: divisi Studio, super admin, atau personil berlokasi dinas Way Kanan */
     public static function studioMasuk($u): bool
     {
